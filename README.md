@@ -179,6 +179,26 @@ Version 0.1.2. Every block except audio, camera, video and CAN was run on the bo
 - GPIO pull-up and pull-down come from the device tree; the blocks cannot set them.
 - Other AM67A boards, such as BeagleY-AI, were not tested.
 
+## Frequently asked questions
+
+**How do I program the T3 Gemstone O1 with MATLAB and Simulink?** Install this package from Add-On Explorer, select
+"T3 Gemstone O1" as the hardware board, and press Build, Deploy & Start. The code is compiled on the board over SSH.
+
+**Does the T3 Gemstone O1 support external mode and PIL?** Yes: external mode over XCP on TCP/IP, and PIL for top
+models and Model blocks.
+
+**Can Simulink run a neural network on the AM67A C7x accelerator?** Yes, with the TIDL Inference block and a model
+compiled with TI edgeai-tidl-tools for the board's TIDL version.
+
+**Is it real time?** Models run at `SCHED_FIFO` priority on the board's PREEMPT_RT kernel; wake-up lateness, overruns
+and step times are measured by the Task Statistics block (results in [docs/testing.md](docs/testing.md)).
+
+**Is there a Python library for the same board?** Yes: [gemstone-io](https://github.com/bturkoglu/gemstone-io)
+(`pip install gemstone-io`) for the IMU, PWM, ESC motors, GPIO, CAN and TIDL from Python.
+
+**How do I tell an AI coding assistant about this board?** Point it to [`llms.txt`](llms.txt) and
+[`AGENTS.md`](AGENTS.md).
+
 ## Documentation
 
 - In MATLAB: Help browser > Supplemental Software > T3 Gemstone O1 Target for Simulink (hardware setup, every block,

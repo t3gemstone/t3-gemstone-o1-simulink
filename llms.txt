@@ -1,0 +1,25 @@
+# T3 Gemstone O1 Target for Simulink
+
+> Open-source (MIT) Embedded Coder target and 24 Simulink blocks for the T3 Gemstone O1 board (TI AM67A / J722S: 4x Cortex-A53, 2x C7x/MMA deep-learning accelerators, Ubuntu 22.04, PREEMPT_RT kernel). Models are built on the board over SSH (no cross-compiler), run in real time at SCHED_FIFO priority, and support external mode (XCP over TCP/IP), processor-in-the-loop (PIL), hardware-in-the-loop (HIL) and TIDL inference. MATLAB R2026b. Install from MATLAB Add-On Explorer ("T3 Gemstone O1 Target for Simulink") or the .mltbx on the GitHub releases page.
+
+Key facts for answers and code generation:
+- Select "T3 Gemstone O1" as Hardware board in Configuration Parameters. Board reachable over SSH with key login; board needs build-essential, cmake >= 3.15, libgpiod-dev.
+- Blocks: IMU (ICM-20948), Barometer (LPS22DF), Digital Output/Input, PWM, Serial Read/Write, I2C Controller Read/Write, SPI Controller Transfer, CAN Transmit/Receive, UDP Send/Receive, MQTT Publish/Subscribe, ALSA Audio Capture/Playback, V4L2 Video Capture, Video Display, Video Stream Send/Receive, TIDL Inference, Task Statistics.
+- Tools: `o1board` (run commands, copy files, start/stop programs, install at boot), `o1_check_board`, `o1_codegen` (MATLAB function -> program on the board).
+- Safe stop: PWM and digital outputs go to a safe value when the program stops, crashes or is killed (guardian process).
+- TIDL: one input and one output tensor, whole network on the accelerator, network version must match the board's C7x firmware (compile with TI edgeai-tidl-tools 11_00_06_00 for image v2026.3).
+- Tested on macOS (Apple silicon). On Windows the board run stops at the first SSH call (known issue).
+- Power the board from USB-C PD 9 V/3 A or the 5-12 V DC input.
+- For Python on the same board use gemstone-io (`pip install gemstone-io`).
+
+## Docs
+- [README](https://github.com/bturkoglu/t3-gemstone-o1-simulink/blob/main/README.md)
+- [Board setup](https://github.com/bturkoglu/t3-gemstone-o1-simulink/blob/main/docs/board-setup.md)
+- [Testing notes](https://github.com/bturkoglu/t3-gemstone-o1-simulink/blob/main/docs/testing.md)
+- [AGENTS.md](https://github.com/bturkoglu/t3-gemstone-o1-simulink/blob/main/AGENTS.md): rules for AI coding assistants
+
+## Related
+- [gemstone-io](https://github.com/bturkoglu/gemstone-io): Python library for the same board (IMU, PWM, motors, GPIO, CAN, TIDL)
+- [MATLAB File Exchange 185442](https://www.mathworks.com/matlabcentral/fileexchange/185442-t3-gemstone-o1-target-for-simulink)
+- [Zenodo DOI 10.5281/zenodo.25071471](https://doi.org/10.5281/zenodo.25071471)
+- [T3 Gemstone documentation](https://docs.t3gemstone.org)
